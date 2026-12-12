@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Doubao Speech"
   author: "OOMOL"
-  version: "1.0.4"
+  version: "1.0.5"
   services: ["doubao_speech"]
   icon: "https://static.oomol.com/logo/third-party/doubao_speech.svg"
 ---
@@ -37,10 +37,9 @@ Each action is listed below with a one-line description; actions that change sta
 
 ## Available actions
 
+- `generate_speech` — Synthesize speech audio synchronously with Doubao Speech.
 - `get_stt` — Retrieve a Doubao recording-file speech recognition task state and output.
-- `get_tts` — Retrieve a Doubao Speech 2.0 text-to-speech task state and output.
 - `submit_stt` — Submit an asynchronous Doubao recording-file speech recognition task. [write]
-- `submit_tts` — Submit an asynchronous Doubao Speech 2.0 text-to-speech task. [write]
 
 ## Safety
 
