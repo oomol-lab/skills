@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Figma"
   author: "OOMOL"
-  version: "1.0.7"
+  version: "1.0.8"
   services: ["figma"]
   icon: "https://static.oomol.com/logo/third-party/figma.svg"
 ---
@@ -48,8 +48,8 @@ Each action is listed below with a one-line description; actions that change sta
 - `get_file` — Get the JSON document for a Figma file or branch.
 - `get_file_metadata` — Get lightweight metadata for a Figma file without fetching its full document.
 - `get_file_nodes` — Get JSON for selected node IDs from a Figma file or branch.
+- `get_folder_metadata` — Get metadata for a Figma folder.
 - `get_image_fills` — Get temporary download URLs for image fills used in a Figma file.
-- `get_project_metadata` — Get metadata for a Figma project.
 - `get_style` — Get metadata for a published Figma style by key.
 - `list_comment_reactions` — List emoji reactions on a Figma file comment.
 - `list_comments` — List comments on a Figma file or branch.
@@ -57,8 +57,9 @@ Each action is listed below with a one-line description; actions that change sta
 - `list_file_components` — List published components in a Figma main file library.
 - `list_file_styles` — List published styles in a Figma main file library.
 - `list_file_versions` — List version history records for a Figma file.
-- `list_project_files` — List files in a Figma project.
-- `list_team_projects` — List projects visible to the authenticated user in a Figma team.
+- `list_folder_files` — List files in a Figma folder.
+- `list_folder_subfolders` — List direct subfolders of a Figma folder. Call again with a returned folder ID to explore deeper levels.
+- `list_team_folders` — List top-level folders visible to the authenticated user in a Figma team.
 - `post_comment` — Post a comment on a Figma file or branch. [write]
 - `post_comment_reaction` — Add an emoji reaction to a Figma file comment. [write]
 - `render_images` — Render selected Figma file nodes and return temporary image URLs.
