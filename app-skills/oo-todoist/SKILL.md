@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Todoist"
   author: "OOMOL"
-  version: "1.0.6"
+  version: "1.0.7"
   services: ["todoist"]
   icon: "https://static.oomol.com/logo/third-party/Todoist.svg"
 ---
@@ -52,10 +52,11 @@ Each action is listed below with a one-line description; actions that change sta
 - `list_projects` — List active Todoist projects with optional folder, workspace, and cursor filters.
 - `list_sections` — List active Todoist sections with optional project and cursor filters.
 - `list_tasks` — List active Todoist tasks with optional project, section, parent, label, goal, ID, and cursor filters.
+- `move_task` — Move a Todoist task to one project, section or parent task. [write]
 - `update_comment` — Update a Todoist comment by comment ID. [write]
 - `update_project` — Update a Todoist project by project ID. [write]
 - `update_section` — Update a Todoist section by section ID. [write]
-- `update_task` — Update a Todoist task by task ID. [write]
+- `update_task` — Update a Todoist task. Set at most one of projectId, sectionId or parentId. The move completes before other fields are updated. [write]
 
 ## Safety
 

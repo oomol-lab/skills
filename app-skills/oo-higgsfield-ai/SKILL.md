@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Higgsfield AI"
   author: "OOMOL"
-  version: "1.0.5"
+  version: "1.0.6"
   services: ["higgsfield_ai"]
   icon: "https://static.oomol.com/logo/third-party/higgsfield_ai.png"
 ---
@@ -38,9 +38,16 @@ Each action is listed below with a one-line description; actions that change sta
 ## Available actions
 
 - `cancel_request` — Cancel a queued Higgsfield generation request. [destructive]
+- `create_custom_reference` — Create and train a Higgsfield Soul ID custom character reference from image URLs. [write]
+- `delete_custom_reference` — Delete a Higgsfield Soul ID custom character reference. [destructive]
+- `delete_request_data` — Permanently delete stored outputs and data for a completed Higgsfield request. [destructive]
+- `get_custom_reference` — Retrieve training status and metadata for a Higgsfield Soul ID custom reference.
 - `get_request_status` — Retrieve the current status and outputs for a Higgsfield generation request.
-- `submit_image_generation` — Submit a Higgsfield text-to-image generation request. [write]
-- `submit_video_generation` — Submit a Higgsfield image-to-video generation request. [write]
+- `list_custom_references` — List trained and in-progress Higgsfield Soul ID custom character references.
+- `list_motions` — List available Higgsfield DoP camera motion presets for video generation.
+- `list_soul_styles` — List available Higgsfield Soul preset styles for image generation.
+- `submit_image_generation` — Submit a Higgsfield image generation request with optional Soul style, custom reference, and batch parameters. [write]
+- `submit_video_generation` — Submit a Higgsfield video generation request for DoP, Cinema Studio, text-to-video, or image-to-video models. [write]
 
 ## Safety
 
