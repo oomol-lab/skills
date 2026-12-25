@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Outlook"
   author: "OOMOL"
-  version: "1.0.6"
+  version: "1.0.7"
   services: ["outlook"]
   icon: "https://static.oomol.com/logo/third-party/Outlook.webp"
 ---
@@ -40,9 +40,11 @@ Each action is listed below with a one-line description; actions that change sta
 - `archive_message` — Move an Outlook message to the mailbox's Archive folder. Use the returned message ID for subsequent operations. This does not move messages to an Exchange Online archive mailbox. [write]
 - `create_draft` — Create a new Outlook draft message with subject, body, recipients, and other writable message properties. [write]
 - `delete_message` — Delete an Outlook message using the standard mailbox deletion operation. To explicitly move a message to Deleted Items, use move_message with destinationId deleteditems. [destructive]
+- `download_attachment` — Download a file or the MIME contents of an Outlook item attachment to a temporary URL. Graph does not support downloading reference attachments.
 - `get_mailbox_settings` — Get the current Outlook mailbox settings, including automatic replies, locale, time zone, and working hours.
 - `get_message` — Get a single Outlook message by message ID, including message metadata and optional body formatting.
 - `get_profile` — Get the current Outlook account profile from Microsoft Graph so you can identify the connected mailbox.
+- `list_attachments` — List attachment metadata for an Outlook message, including inline attachments. Use id and name as attachmentId and filename for download_attachment.
 - `list_mail_folders` — List the root-level Outlook mail folders for the connected mailbox, with optional hidden folders and field selection.
 - `list_messages` — List Outlook messages from the mailbox or from a specific mail folder, with support for OData filters, sorting, field selection, and pagination.
 - `move_message` — Move an Outlook message to another folder in the same mailbox, including Archive or Deleted Items. Use the returned message ID for subsequent operations because moving can change it. [write]

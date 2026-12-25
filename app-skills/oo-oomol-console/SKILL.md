@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "OOMOL Console"
   author: "OOMOL"
-  version: "1.0.7"
+  version: "1.0.8"
   services: ["oomol_console"]
   icon: "https://static.oomol.com/logo/third-party/oomol_console.svg"
 ---
@@ -72,8 +72,10 @@ temporary share to bypass the missing team authorization.
 - `get_current_scope` — Return the current OOMOL team scope and authenticated principal.
 - `get_team_summary` — Return metadata and member counts for the current OOMOL team.
 - `get_usage_breakdown` — Return the current OOMOL team daily usage breakdown by source and subject.
+- `list_billing_logs` — List itemized billing debit logs for the current OOMOL team within a time window of up to 31 days (within the last 365 days). Supports pagination and optional filtering by member, source, subject, sourceType, or serviceScope. User-facing amounts are in *Points fields (1 raw internal credit = 200 points); present *Points directly without multiplying again. A page may contain fewer than 100 entries due to upstream root-attribution filtering, so a partial page does not mean the end; upstream Insight returns no separate hasMore/cursor flag.
 - `list_connection_executions` — List current-team Connection execution records visible to the authenticated user or service account.
 - `list_connection_permission_groups` — List the default and custom permission groups for one current-team Connection.
+- `list_income_logs` — List credit income logs (top-ups, bonuses, promotions, and compensation) for the current OOMOL team creator account within a time window of up to 31 days (within the last 365 days). User-facing amounts are in *Points fields (1 raw internal credit = 200 points); present *Points directly without multiplying again. This account income history may be shared by multiple teams.
 - `list_members` — List members of the current OOMOL team.
 - `list_my_skill_packages` — List skill packages maintained by the authenticated identity, including its private packages. A bot's results do not list its owner's packages. Supports keyword search and pagination.
 - `list_team_connections` — List the current-team Connections visible to the authenticated user or service account.
