@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "TikTok Business"
   author: "OOMOL"
-  version: "1.0.5"
+  version: "1.0.6"
   services: ["tiktok_business"]
   icon: "https://static.oomol.com/logo/third-party/tiktok.svg"
 ---
@@ -40,12 +40,12 @@ Each action is listed below with a one-line description; actions that change sta
 - `check_gmv_max_shop_ad_usage` — Check whether a TikTok Shop store is already using custom shop ads and can promote all products with GMV Max.
 - `get_gmv_max_bid_recommendation` — Get TikTok GMV Max budget and bid recommendations before campaign changes.
 - `get_gmv_max_campaign_info` — Get detailed information for a TikTok GMV Max campaign.
-- `get_gmv_max_custom_anchor_video_list` — Get TikTok GMV Max custom anchor videos for campaign creation discovery.
+- `get_gmv_max_custom_anchor_video_list` — List GMV Max customized posts by TikTok Shop and identity or authorization code.
 - `get_gmv_max_exclusive_authorization` — Get TikTok GMV Max exclusive authorization status for a store.
 - `get_gmv_max_identities` — List TikTok identities available for a GMV Max store.
 - `get_gmv_max_report` — Get TikTok GMV Max reporting rows for a store and date range.
 - `get_gmv_max_sessions` — Get TikTok GMV Max campaign session details by session ID.
-- `get_gmv_max_shop_video_anchors` — Get TikTok GMV Max shop video anchors for campaign creation discovery.
+- `get_gmv_max_shop_video_anchors` — Get products linked to GMV Max customized posts by TikTok post ID.
 - `get_gmv_max_videos` — Get TikTok GMV Max videos available for a store, identity, or SPU filter.
 - `list_advertisers` — List TikTok advertisers authorized for the connected TikTok Business user.
 - `list_campaigns` — List TikTok campaigns for an advertiser so users can discover campaign IDs.

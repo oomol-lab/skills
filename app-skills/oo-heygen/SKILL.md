@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "HeyGen"
   author: "OOMOL"
-  version: "1.0.6"
+  version: "1.0.7"
   services: ["heygen"]
   icon: "https://static.oomol.com/logo/third-party/HeyGen.svg"
 ---
@@ -37,23 +37,25 @@ Each action is listed below with a one-line description; actions that change sta
 
 ## Available actions
 
-- `delete_asset` — Delete a HeyGen asset that is no longer needed. [destructive]
-- `delete_video` — Delete a generated or translated HeyGen video that is no longer needed. [destructive]
-- `generate_template_video` — Start an asynchronous HeyGen template video generation job with explicit template variables. [write]
-- `generate_video` — Start an asynchronous HeyGen avatar video generation job and return the generated video ID. [write]
-- `get_avatar` — Retrieve details for a single HeyGen avatar by avatar ID.
-- `get_current_user` — Retrieve profile information for the HeyGen account associated with the API key.
-- `get_remaining_quota` — Retrieve the remaining generation quota for the authenticated HeyGen account.
-- `get_shareable_video_url` — Retrieve a public share URL for a rendered HeyGen video by video ID.
-- `get_template` — Retrieve variable definitions and metadata for a single HeyGen template.
-- `get_video_status` — Retrieve processing status and download URLs for a HeyGen video by video ID.
-- `list_assets` — List uploaded HeyGen image, video, and audio assets so they can be reused in video generation.
-- `list_avatars` — List HeyGen avatars and talking photos available for video generation.
-- `list_folders` — List HeyGen folders and folder IDs that can be used with HeyGen video generation inputs.
-- `list_templates` — List HeyGen templates created under the authenticated account.
-- `list_videos` — List generated HeyGen videos for historical result management.
-- `list_voices` — List HeyGen voices available for video narration.
-- `upload_asset` — Upload an image, video, or audio file to HeyGen and return an asset ID usable in video generation. [write]
+- `create_folder` — Create a workspace folder for generated videos. [write]
+- `delete_asset` — Delete an uploaded asset. [destructive]
+- `delete_video` — Delete a video by ID. [destructive]
+- `generate_template_video` — Render a video using template variables. [write]
+- `generate_video` — Render an avatar, image, cinematic shot or multi-scene video. [write]
+- `get_asset` — Get an uploaded asset by ID.
+- `get_avatar_group` — Read an avatar group and its training status.
+- `get_avatar_look` — Check a look, its supported engines and default voice.
+- `get_current_user` — Get the current user and remaining balance or credits for their billing plan.
+- `get_folder` — Check a folder by ID, including its trash status.
+- `get_template` — Read template scenes and variable defaults before rendering.
+- `get_video_status` — Check rendering progress and get video links or failure details.
+- `list_assets` — List a workspace member's uploaded assets.
+- `list_avatar_groups` — List avatar groups before selecting a look.
+- `list_avatar_looks` — Find looks to use as avatar_id in videos.
+- `list_templates` — List templates available for API rendering.
+- `list_videos` — List videos by folder or title.
+- `list_voices` — Find narration voices. Choose public to search the HeyGen library.
+- `upload_asset` — Upload an image, video, audio, PDF or SRT file to HeyGen. [write]
 
 ## Safety
 

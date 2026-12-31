@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Lacuna"
   author: "OOMOL"
-  version: "1.0.4"
+  version: "1.0.5"
   services: ["lacuna"]
   icon: "https://static.oomol.com/logo/third-party/lacuna.svg"
 ---
@@ -42,7 +42,7 @@ Each action is listed below with a one-line description; actions that change sta
 - `get_direction_papers` — List papers attached to a Lacuna research direction.
 - `get_hypothesis` — Get a generated Lacuna research hypothesis by ID or Lacuna hypothesis URL.
 - `get_paper` — Get a Lacuna paper by artifact ID or Lacuna paper URL.
-- `search` — Search Lacuna's machine-learning research map for papers, research directions, authors, venues, institutions, or generated hypotheses.
+- `search` — Search Lacuna's machine-learning research map for papers, research directions, authors, venues, institutions, resources, benchmarks, or generated hypotheses.
 
 ## Safety
 

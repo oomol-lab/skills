@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Mattermost"
   author: "OOMOL"
-  version: "1.0.5"
+  version: "1.0.6"
   services: ["mattermost"]
   icon: "https://static.oomol.com/logo/third-party/mattermost.svg"
 ---
@@ -38,10 +38,14 @@ Each action is listed below with a one-line description; actions that change sta
 ## Available actions
 
 - `create_post` — Create a Mattermost post in a channel. [write]
+- `download_file` — Download a Mattermost image or other attachment and return a temporary download URL. Uses the connected account's access to the original file; public Mattermost file links are not required.
 - `get_channel` — Retrieve one Mattermost channel by ID.
 - `get_current_user` — Get the Mattermost user associated with the Personal Access Token.
+- `get_file_info` — Get a Mattermost attachment's filename, MIME type, size, and image dimensions without downloading its contents.
+- `get_post` — Fetch a Mattermost post by ID.
 - `get_team` — Retrieve one Mattermost team by ID.
 - `list_channel_posts` — List Mattermost posts in a channel.
+- `list_post_files` — List metadata for a Mattermost post's attachments, including images. Use each file's id with download_file.
 - `list_team_channels` — List public Mattermost channels in a team.
 - `list_user_teams` — List Mattermost teams visible to the current user.
 

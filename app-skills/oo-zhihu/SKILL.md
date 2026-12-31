@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Zhihu"
   author: "OOMOL"
-  version: "1.0.6"
+  version: "1.0.7"
   services: ["zhihu"]
   icon: "https://static.oomol.com/logo/third-party/zhihu.svg"
 ---
@@ -94,3 +94,4 @@ These are **one-time** steps — do not repeat them on every call. Run a step on
 ## Resources
 
 - Zhihu homepage: https://www.zhihu.com
+- API documentation: https://developer.zhihu.com

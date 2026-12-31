@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Gmail"
   author: "OOMOL"
-  version: "1.0.8"
+  version: "1.0.9"
   services: ["gmail"]
   icon: "https://static.oomol.com/logo/third-party/Gmail.svg"
 ---
@@ -38,10 +38,14 @@ Each action is listed below with a one-line description; actions that change sta
 ## Available actions
 
 - `add_label_to_email` — Add and/or remove labels on a single Gmail message. Provide at least one label mutation and use label IDs from `list_labels`. [write]
+- `batch_get_messages` — Fetch summaries for up to 50 Gmail message IDs in one batch. Full detail also returns extracted bodies and attachment metadata. Use smaller batches for large messages.
 - `batch_modify_messages` — Add and/or remove labels on up to 1,000 Gmail messages in one request. Use this for bulk archive, mark-as-read, or custom label workflows. [write]
+- `batch_move_to_trash` — Move up to 50 Gmail messages to Trash without permanently deleting them. Check unknown outcomes before retrying. [destructive]
+- `batch_untrash_messages` — Restore up to 50 Gmail messages from Trash. Check unknown outcomes before retrying. [write]
 - `create_draft` — Create a Gmail draft with a simplified input and output shape. Returns the stable draft ID and current message and thread IDs. [write]
 - `create_email_draft` — Create a Gmail draft with recipients, subject, body, and optional threading. Supply replyToMessageId or threadId to draft a reply; this requires mailbox read access. Omitted subject and recipients are inherited from the reply target. [write]
 - `create_filter` — Create a Gmail filter with matching criteria and resulting actions. Use this to automatically organize incoming mail. [write]
+- `create_forward_draft` — Draft a new Gmail message to explicit recipients with the original email (up to 25000000 bytes), visible headers and all its attachments enclosed as an .eml file. Does not send it. [write]
 - `create_label` — Create a new Gmail label and return its internal label ID. Use the returned ID in downstream label modification actions. [write]
 - `delete_draft` — Permanently delete a Gmail draft by draft ID instead of sending it. [destructive]
 - `delete_filter` — Permanently delete a Gmail filter by filter ID. [destructive]
@@ -50,6 +54,7 @@ Each action is listed below with a one-line description; actions that change sta
 - `fetch_emails` — List Gmail messages with optional query, label, and pagination filters. Use `detail` to choose between identifiers only, lightweight summaries, or full normalized messages.
 - `fetch_message_by_message_id` — Fetch a Gmail message by message ID with a controllable response format. Use this when you need the normalized full message payload instead of the simplified `get_message` output.
 - `fetch_message_by_thread_id` — Fetch all messages in a Gmail thread. Use this to inspect the full conversation payload for a known `threadId`.
+- `forward_email` — Send a new Gmail message to explicit recipients with the original email (up to 25000000 bytes), visible headers and all its attachments enclosed as an .eml file. Does not reply to the original thread. [write]
 - `get_auto_forwarding` — Get the current Gmail auto-forwarding configuration, including enabled status, forwarding address, and disposition.
 - `get_draft` — Get a Gmail draft by draft ID. Use the `format` parameter to control how much message detail is returned.
 - `get_filter` — Get a Gmail filter by filter ID so you can inspect its criteria and actions.
@@ -57,6 +62,7 @@ Each action is listed below with a one-line description; actions that change sta
 - `get_language_settings` — Get the Gmail display language settings for the connected account.
 - `get_message` — Get a Gmail message by message ID with a simplified normalized output. Use this when you only need subject, from, to, date, and body.
 - `get_profile` — Get the connected Gmail profile, including mailbox totals and the current `historyId`. Use the returned `historyId` as the checkpoint for incremental sync via `list_history`.
+- `get_raw_message` — Download the original Gmail message, including its headers and attachments, as a temporary .eml file. Requires transit storage.
 - `get_vacation_settings` — Get the Gmail vacation responder settings, including whether auto-replies are enabled and their current content.
 - `list_drafts` — List Gmail drafts with pagination, and optionally hydrate each draft into full message details when `verbose` is true.
 - `list_filters` — List Gmail filters for the mailbox. Use this to audit existing rules or avoid creating duplicates.

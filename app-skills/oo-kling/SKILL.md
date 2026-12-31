@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Kling AI"
   author: "OOMOL"
-  version: "1.0.5"
+  version: "1.0.6"
   services: ["kling"]
   icon: "https://static.oomol.com/logo/third-party/kling.svg"
 ---
@@ -38,6 +38,7 @@ Each action is listed below with a one-line description; actions that change sta
 ## Available actions
 
 - `get_video_generation` — Retrieve a Kling AI task state and its generated video when available.
+- `submit_draft_to_video` — Convert a succeeded Kling 4.5 Preview 480p draft into a 1080p video asynchronously. [write]
 - `submit_video_generation` — Submit an asynchronous Kling AI video generation task. [write]
 
 ## Safety

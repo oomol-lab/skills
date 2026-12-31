@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Shopee"
   author: "OOMOL"
-  version: "1.0.2"
+  version: "1.0.3"
   services: ["shopee"]
   icon: "https://static.oomol.com/logo/third-party/shopee.svg"
 ---
@@ -43,7 +43,7 @@ Each action is listed below with a one-line description; actions that change sta
 - `get_item_models` — Get variation tiers, model prices, and model stock for a Shopee shop item.
 - `get_merchant_info` — Get the identity, region, currency, and authorization status of a Shopee merchant.
 - `get_order_escrow` — Get Shopee accounting and fee details for one order.
-- `get_orders` — Get detailed information for up to 50 Shopee orders from one shop.
+- `get_orders` — Get details for up to 50 orders from one Shopee shop. Buyer information may be masked even on success if the app lacks access to buyer data.
 - `get_return` — Get the details and current workflow state of a Shopee return.
 - `get_shipping_parameters` — Get the pickup, drop-off, or non-integrated shipping options for an order package.
 - `get_shop_info` — Get the profile, region, authorization, and cross-border status of a Shopee shop.
