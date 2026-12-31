@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "IMAP Mailbox"
   author: "OOMOL"
-  version: "1.0.5"
+  version: "1.0.6"
   services: ["generic_imap"]
   icon: "https://static.oomol.com/logo/third-party/generic_imap.svg"
 ---
@@ -37,18 +37,32 @@ Each action is listed below with a one-line description; actions that change sta
 
 ## Available actions
 
+- `batch_copy_emails` — Copy messages to another folder without removing the originals. [write]
+- `batch_get_emails` — Fetch IMAP summaries by UID, optionally with bounded bodies and attachment metadata. Does not mark mail as read.
+- `batch_mark_emails_read` — Mark messages in one folder as read and verify each UID. [write]
+- `batch_mark_emails_unread` — Mark messages in one folder as unread and verify each UID. [write]
+- `batch_move_emails` — Move messages using MOVE or confirmed copies with UID-scoped removal. [destructive]
+- `batch_trash_emails` — Move messages into Trash without permanently deleting other messages. [destructive]
+- `create_folder` — Create a IMAP folder. Returns created=false if it already exists. [write]
+- `delete_draft` — Move one verified draft to Trash without permanently deleting it. [destructive]
 - `delete_email` — Delete one IMAP Mailbox message from a folder. [destructive]
+- `delete_folder` — Delete an empty ordinary IMAP folder without subfolders. Avoid concurrent deliveries: the emptiness check and DELETE are separate commands. [destructive]
 - `download_attachment` — Download one IMAP Mailbox attachment by IMAP body part identifier.
 - `forward_email` — Forward one IMAP Mailbox email using SMTP with quoted original content. [write]
+- `get_draft` — Read a non-deleted draft by UID, including blind recipients and attachment metadata.
 - `get_email` — Fetch and parse one IMAP Mailbox message without marking it as read.
 - `get_folder_status` — Get lightweight message counters for one IMAP Mailbox folder.
 - `list_folders` — List folders visible to the connected IMAP Mailbox account.
 - `mark_email_read` — Mark one IMAP Mailbox message as read. [write]
 - `mark_email_unread` — Mark one IMAP Mailbox message as unread. [write]
 - `move_email` — Move one IMAP Mailbox message to another folder. [destructive]
+- `rename_folder` — Rename one ordinary IMAP folder without subfolders. INBOX and special-use folders are protected. [destructive]
 - `reply_email` — Reply to one IMAP Mailbox email using SMTP reply headers and quoted content. [write]
+- `save_draft` — Append a new draft without sending. A recipient and subject may be added later in a mail client. Complete encoded message limit: 5 MiB. [write]
 - `search_emails` — Search one IMAP Mailbox folder and return lightweight email summaries.
+- `send_draft` — Submit a complete draft via SMTP. Concurrent calls for the same draft can send duplicate emails. Check delivery before retrying, even if the draft was retained. [write]
 - `send_email` — Send an email through IMAP Mailbox SMTP. [write]
+- `set_email_flag` — Star or unstar one email without changing other flags. [write]
 
 ## Safety
 

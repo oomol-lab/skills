@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Quo (OpenPhone)"
   author: "OOMOL"
-  version: "1.0.6"
+  version: "1.0.7"
   services: ["quo"]
   icon: "https://static.oomol.com/logo/third-party/quo.svg"
 ---
@@ -39,11 +39,15 @@ Each action is listed below with a one-line description; actions that change sta
 
 - `create_contact` — Create a contact in the connected Quo workspace. [write]
 - `delete_contact` — Delete a contact from the connected Quo workspace. [destructive]
+- `get_call_recordings` — List recording metadata and audio URLs for a Quo call, oldest segment first.
+- `get_call_voicemail` — Read voicemail metadata and the transcript for a call. Quo voicemail error 1200404 returns null data.
 - `get_contact` — Get details for a Quo contact by ID.
 - `get_message` — Get details for a Quo message by ID.
 - `get_phone_number` — Get details for a Quo phone number by ID.
 - `get_user` — Get details for a Quo user by ID.
+- `list_calls` — List calls between a Quo phone number and one external participant.
 - `list_contacts` — List contacts in the connected Quo workspace with optional filters.
+- `list_conversations` — List accessible Quo conversations, including unknown callers, with pagination and an update-time filter.
 - `list_messages` — List messages exchanged between a Quo number and conversation participants.
 - `list_phone_numbers` — List phone numbers in the connected Quo workspace.
 - `list_users` — List users in the connected Quo workspace.

@@ -5,7 +5,7 @@ allowed-tools: [Bash(oo *)]
 metadata:
   title: "Microsoft Teams"
   author: "OOMOL"
-  version: "1.0.2"
+  version: "1.0.3"
   services: ["microsoft_teams"]
   icon: "https://static.oomol.com/logo/third-party/microsoft_teams.svg"
 ---
@@ -39,11 +39,16 @@ Each action is listed below with a one-line description; actions that change sta
 
 - `get_channel` — Get one channel in a Microsoft team.
 - `get_current_user` — Get the profile for the connected Microsoft work or school account.
+- `get_online_meeting_by_join_url` — Find the connected account's online meeting by its join URL, such as a calendar event's onlineMeeting.joinUrl. Returns null when no meeting matches.
 - `get_team` — Get one Microsoft team by ID.
+- `get_transcript_content` — Read one meeting transcript as WebVTT text with speaker names. Needs tenant administrator consent.
+- `list_calendar_view` — List the connected account's calendar events between two times, recurring meetings expanded into occurrences, with the fields needed to find each Teams meeting. Times in the result are UTC.
 - `list_channel_messages` — List channel posts with optionally expanded replies, or continue root-message or reply pagination.
 - `list_chat_messages` — List messages from an existing one-on-one, group, or meeting chat.
 - `list_chats` — List chats that include the connected account.
 - `list_joined_teams` — List teams that the connected account has joined.
+- `list_meeting_ai_insights` — List the Microsoft 365 Copilot AI insights of one online meeting, each with its meeting notes and action items. Needs tenant administrator consent, and every user of an app that calls this API needs a Microsoft 365 Copilot license.
+- `list_meeting_transcripts` — List the transcripts of one online meeting the connected account can read. Needs tenant administrator consent.
 - `list_team_channels` — List channels visible to the connected account in a team.
 - `reply_to_channel_message` — Reply to an existing root message in a Microsoft Teams channel. [write]
 - `send_channel_message` — Send a new root message to a Microsoft Teams channel. [write]
